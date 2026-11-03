@@ -1,4 +1,5 @@
 const sectionSuccess = document.querySelector(".weather__success");
+const sectionError = document.querySelector(".weather__error");
 
 export function clearInput(input) {
   input.value = "";
@@ -6,9 +7,10 @@ export function clearInput(input) {
 
 export function clearWeatherInformation() {
   sectionSuccess.hidden = true;
+  sectionError.hidden = true;
 }
 
-export async function loadStatusCity() {
+export function loadStatusCity() {
   const sectionLoading = document.querySelector(".weather__loading");
 
   // Caso o atributo exista
@@ -56,8 +58,6 @@ const showCityStatusCurrently = ({ name, data }) => {
 // SECTION PREVIOUS DAY
 const showPreviousDay = ({ data }) => {
   const dailyInfo = document.querySelectorAll(".weather__item-time");
-  
-  console.log(data)
   
   dailyInfo.forEach((temp) => {
     let nearElement = temp.querySelector("svg");
@@ -292,8 +292,8 @@ const climaPorCodigo = (codigo, classe) => {
   };
 };
 
-export async function showSuccess({ name, data }) {
-  if (sectionSuccess.hasAttribute("hidden")) sectionSuccess.hidden = false;
+export function showSuccess({ name, data }) {
+  sectionSuccess.hidden = false;
 
   showCityStatusCurrently({ name, data });
   showPreviousDay({ data });
@@ -301,8 +301,6 @@ export async function showSuccess({ name, data }) {
   showPreviouWeekly({ data });
 }
 
-export async function showError() {
-  const sectionError = document.querySelector(".weather__error");
-
-  sectionError.hidden = true;
+export function showError() {
+  sectionError.hidden = false;
 }

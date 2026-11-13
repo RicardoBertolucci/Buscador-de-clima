@@ -41,31 +41,32 @@ form.addEventListener("submit", async (e) => {
 
   value = input.value;
 
-  clearInput(input);
+  
+  clearWeatherInformation();
+  
+  loadStatusCity();
+  
+  try {
+    const locationInfoResponse = await fetchLocationInfo(value);
+    
+    validSearch(value);
+    clearInput(input);
 
-  const result = validSearch(value);
+    console.log(arrayRecentSearches)
 
-  if (result) {
-    clearWeatherInformation();
+    const { name, latitude, longitude } = locationInfoResponse.results[0];
 
+    const weatherInfoResponse = await fetchWeatherInfo({
+      latitude,
+      longitude,
+    });
+
+    showSuccess({ name, data: weatherInfoResponse });
+  } catch (error) {
+    clearInput(input);
+    console.log(error.message);
+    showError();
+  } finally {
     loadStatusCity();
-
-    try {
-      const locationInfoResponse = await fetchLocationInfo(value);
-
-      const { name, latitude, longitude } = locationInfoResponse.results[0];
-
-      const weatherInfoResponse = await fetchWeatherInfo({
-        latitude,
-        longitude,
-      });
-
-      showSuccess({ name, data: weatherInfoResponse });
-    } catch (error) {
-      console.log(error.message);
-      showError();
-    } finally {
-      loadStatusCity();
-    }
   }
 });

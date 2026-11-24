@@ -22,6 +22,12 @@ const validSearch = (value) => {
   // const resultSearch = validSearches.has(value);
   const resultSearch = arrayRecentSearches[0] === value;
 
+  if (arrayRecentSearches.length + 1 > 5) {
+    console.log("Antes de remover", arrayRecentSearches);
+    arrayRecentSearches.pop();
+    console.log("Depois de remover", arrayRecentSearches);
+  }
+
   if (resultSearch === false) {
     const arrAux = arrayRecentSearches.filter((search) => search !== value);
 
@@ -41,18 +47,17 @@ form.addEventListener("submit", async (e) => {
 
   value = input.value;
 
-  
   clearWeatherInformation();
-  
+
   loadStatusCity();
-  
+
   try {
     const locationInfoResponse = await fetchLocationInfo(value);
-    
+
     validSearch(value);
     clearInput(input);
 
-    console.log(arrayRecentSearches)
+    console.log(arrayRecentSearches);
 
     const { name, latitude, longitude } = locationInfoResponse.results[0];
 

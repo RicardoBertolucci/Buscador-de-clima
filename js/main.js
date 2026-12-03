@@ -23,9 +23,7 @@ const validSearch = (value) => {
   const resultSearch = arrayRecentSearches[0] === value;
 
   if (arrayRecentSearches.length + 1 > 5) {
-    console.log("Antes de remover", arrayRecentSearches);
     arrayRecentSearches.pop();
-    console.log("Depois de remover", arrayRecentSearches);
   }
 
   if (resultSearch === false) {
@@ -56,8 +54,6 @@ form.addEventListener("submit", async (e) => {
 
     validSearch(value);
     clearInput(input);
-
-    console.log(arrayRecentSearches);
 
     const { name, latitude, longitude } = locationInfoResponse.results[0];
 
